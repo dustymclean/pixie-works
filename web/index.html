@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixie WORKS | Administrative Lab</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="brand"><span class="brandmark">PW</span><div><strong>PIXIE<span>WORKS</span></strong><small>Modular administrative lab</small></div></div><div class="pills"><span class="pill"><i></i> Synthetic data</span><span id="role" class="pill">Local demo</span><button id="logout" hidden>Sign out</button></div></header>
+<main>
+<section id="login" class="login"><div class="hero"><p class="eyebrow">PROTOTYPE · v0.1.0</p><h1>Work smarter.<br>Demonstrate responsibly.</h1><p>A self-contained test environment for digital records, human-reviewed draft reports, and repeatable administrative workflows.</p><div class="hero-grid"><article>01 <b>Document workspace</b></article><article>02 <b>Human approval</b></article><article>03 <b>Traceable activity</b></article></div></div><form id="login-form" class="panel"><h2>Start a demo session</h2><p>Use the demo password printed by the local server.</p><label>Demonstration role<select name="user"><option>operator</option><option>reviewer</option></select></label><label>Session password<input name="password" type="password" required autocomplete="current-password"></label><button class="primary" type="submit">Enter workspace</button><p class="muted">Not for real or restricted records.</p></form></section>
+<section id="workspace" hidden>
+<div class="topline"><div><p class="eyebrow">ADMINISTRATIVE WORKSPACE</p><h1>Operations overview</h1><p>Manage synthetic records, draft summaries, and review tasks.</p></div><button id="refresh">Refresh</button></div>
+<div class="stats" id="stats"></div>
+<div class="layout"><div class="left">
+<section class="panel"><div class="section-head"><div><p class="eyebrow">01 / DOCUMENTS</p><h2>Record library</h2></div><button id="show-ingest">+ Add record</button></div>
+<form id="search-form" class="search"><input name="query" type="search" placeholder="Search titles, content, categories" aria-label="Search records"><button>Search</button></form>
+<form id="ingest" hidden><label>Title<input name="title" maxlength="150" required></label><label>Category<input name="category" maxlength="80" required></label><label>Synthetic text<textarea name="body" maxlength="10000" required rows="4"></textarea></label><button class="primary">Save record</button></form>
+<div id="docs" class="stack"></div></section>
+<section class="panel"><div class="section-head"><div><p class="eyebrow">02 / REVIEW QUEUE</p><h2>Draft reports</h2></div><span class="tag">Human approval required</span></div><p class="muted">The baseline draft generator extracts source sentences; an optional local Ollama model can generate a draft when configured.</p><div id="drafts" class="stack"></div></section>
+</div><aside>
+<section class="panel"><p class="eyebrow">03 / WORKFLOW</p><h2>Task tracker</h2><form id="task-form"><label>New task<input name="title" required maxlength="150"></label><label>Assigned role<select name="owner"><option>operator</option><option>reviewer</option></select></label><button class="primary">Add task</button></form><div id="tasks" class="stack"></div></section>
+<section class="panel"><p class="eyebrow">04 / GOVERNANCE</p><h2>Audit & export</h2><p class="muted">Append-only hash-linked activity log; reviewer access only. Demonstration safeguards are not a security accreditation.</p><button id="export" hidden>Download reviewed JSON</button><div id="audit" class="stack"></div></section>
+<section class="panel"><p class="eyebrow">05 / MEASUREMENT</p><h2>Pilot hypotheses</h2><div class="goal"><strong>25%</strong> less administrative task time</div><div class="goal"><strong>20%</strong> less manual re-entry</div><div class="goal"><strong>90%</strong> target acceptance test completion</div><p class="muted">Targets only; not validated outcomes. Use a controlled comparison to measure benefit.</p></section>
+</aside></div>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+</main><footer>PIXIE WORKS · DEVELOPMENT PROTOTYPE · UNCLASSIFIED SYNTHETIC DEMONSTRATION · NOT AN AUTHORIZED PRODUCTION SYSTEM</footer>
+<script src="/app.js" defer></script>
+</body></html>
